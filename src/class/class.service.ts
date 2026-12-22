@@ -8,8 +8,7 @@ import { PrismaService } from "../prisma/prisma.service.js";
 import type { CreateClassDto } from "./dto/create-class.dto.js";
 import type { UpdateClassDto } from "./dto/update-class.dto.js";
 import type { QueryClassDto } from "./dto/query-class.dto.js";
-import { Role } from "../generated/prisma/enums.js";
-import { Prisma } from "../generated/prisma/client.js";
+import { Prisma, Role } from "@prisma/client";
 
 export interface AuthenticatedUser {
   id: number;

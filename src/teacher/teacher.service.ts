@@ -5,11 +5,11 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { Prisma } from '../generated/prisma/client.js';
 import { CreateGuruDto } from './dto/create-teacher.dto.js';
 import { UpdateGuruDto } from './dto/update-teacher.dto.js';
 import { FindGuruDto } from './dto/find-teacher.dto.js';
 import { AuthenticatedUser } from '../auth/strategy/jwt.strategy.js';
+import { Prisma } from '@prisma/client';
 
 @Injectable()
 export class TeacherService {

@@ -4,8 +4,8 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { QueryUserDto } from './dto/query-user.dto.js';
-import { Role } from '../generated/prisma/enums.js';
 import { AuthenticatedUser } from '../auth/strategy/jwt.strategy.js';
+import { Role } from '@prisma/client';
 
 @Injectable()
 export class UsersService {

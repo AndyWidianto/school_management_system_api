@@ -7,7 +7,7 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
-    "build": "npx prisma generate && nest build",
+    "build": "npx prisma generate && nest build && esbuild dist/main.js --bundle --platform=node --format=cjs --outfile=dist/main.cjs --external:@prisma/client --external:.prisma/client --external:pg --external:@nestjs/microservices --external:@nestjs/websockets --external:@nestjs/websockets/socket-module.js --external:@nestjs/microservices/microservices-module.js --external:@fastify/static --external:class-transformer/storage",
     "deploy": "nest deploy",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
@@ -56,6 +56,7 @@
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.0.0",
     "@vitest/coverage-v8": "^4.1.2",
+    "esbuild": "^0.28.2",
     "oxlint": "^1.58.0",
     "prettier": "^3.4.2",
     "prisma": "^7.10.1",

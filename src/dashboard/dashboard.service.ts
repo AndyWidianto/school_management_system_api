@@ -2,7 +2,7 @@ import { Injectable } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service.js";
 import { AuthenticatedUser } from "../auth/strategy/jwt.strategy.js";
 import { DashboardMetrics } from "../app.service.js";
-import { Role } from "../generated/prisma/enums.js";
+import { Role } from "@prisma/client";
 
 
 

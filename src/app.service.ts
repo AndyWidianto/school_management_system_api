@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { AuthenticatedUser } from './auth/strategy/jwt.strategy.js';
 import { PrismaService } from './prisma/prisma.service.js';
-import { Role } from './generated/prisma/enums.js';
+import { Role } from '@prisma/client';
 
 export interface DashboardMetrics {
   role: Role;

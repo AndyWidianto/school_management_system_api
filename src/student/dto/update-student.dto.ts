@@ -9,7 +9,8 @@ import {
   IsEnum,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import { Gender } from '../../generated/prisma/enums.js';
+import { Gender } from '@prisma/client';
+
 
 export class UpdateStudentDto {
   @IsOptional()
