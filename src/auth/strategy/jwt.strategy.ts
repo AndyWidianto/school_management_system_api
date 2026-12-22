@@ -25,7 +25,10 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     private readonly prisma: PrismaService,
     configService: ConfigService,
   ) {
-    const secret = configService.getOrThrow<string>('JWT_ACCESS_SECRET');
+    const secret = configService.get<string>('JWT_ACCESS_SECRET');
+    if (!secret) {
+      throw new Error("JWT SECRET BELUM DI SETTING");
+    }
 
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),

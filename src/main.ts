@@ -1,18 +1,16 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { ExpressAdapter } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import express, { type Request, type Response } from 'express';
+import type { Request, Response } from 'express';
 import { AppModule } from './app.module.js';
+import type { Express } from 'express';
 
-const server = express();
-let isInitialized = false;
+let cachedServer: Express | null = null;
 
-async function createApp() {
-  if (isInitialized) return server;
+async function createServer(): Promise<Express> {
+  if (cachedServer) return cachedServer;
 
-  const app = await NestFactory.create(AppModule, new ExpressAdapter(server));
-
+  const app = await NestFactory.create(AppModule);
   app.setGlobalPrefix('api/v1');
 
   app.useGlobalPipes(
@@ -34,31 +32,31 @@ async function createApp() {
     allowedHeaders: ['Content-Type', 'Authorization'],
   });
 
-  const config = new DocumentBuilder()
-    .setTitle('School Management System API')
-    .setDescription('API documentation for School Management System')
-    .setVersion('1.0')
-    .addBearerAuth()
-    .build();
-  const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api/docs', app, document);
+  if (process.env.ENABLE_SWAGGER === 'true' || !process.env.VERCEL) {
+    const config = new DocumentBuilder()
+      .setTitle('School Management System API')
+      .setDescription('API documentation for School Management System')
+      .setVersion('1.0')
+      .addBearerAuth()
+      .build();
+    const document = SwaggerModule.createDocument(app, config);
+    SwaggerModule.setup('api/docs', app, document);
+  }
 
-  
   await app.init();
-  isInitialized = true;
-  return server;
+  const instance = app.getHttpAdapter().getInstance() as Express;
+  cachedServer = instance;
+  return instance;
 }
-
 
 export default async function handler(req: Request, res: Response) {
-  const expressApp = await createApp();
-  return expressApp(req, res);
+  const server = await createServer();
+  return server(req, res);
 }
 
-// Untuk lokal / dev (tidak dieksekusi saat di Vercel)
-if (process.env.VERCEL === "true") {
-  const port = process.env.PORT ?? 3000;
-  createApp().then(() => {
+if (!process.env.VERCEL) {
+  createServer().then((server) => {
+    const port = Number(process.env.PORT ?? 3000);
     server.listen(port, () => {
       console.log(`Server running on http://localhost:${port}`);
     });
