@@ -1,0 +1,17 @@
+# dependencies
+/node_modules
+/src/generated
+
+# build & cache
+/dist
+*.tsbuildinfo
+
+# env & secrets
+.env
+.env.*
+!.env.example
+
+# logs & coverage
+coverage/
+*.log
+
