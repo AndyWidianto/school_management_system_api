@@ -1,7 +1,10 @@
-import { createNestApp } from './bootstrap.js';
+import { NestFactory } from "@nestjs/core";
+import { configureApp } from "./bootstrap.js";
+import { AppModule } from "./app.module.js";
 
 async function bootstrap() {
-  const app = await createNestApp();
+  const app = await NestFactory.create(AppModule);
+  configureApp(app);
   await app.listen(process.env.PORT ?? 3000);
 }
 
