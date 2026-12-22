@@ -6,8 +6,10 @@ import {
   IsInt,
   Min,
   MaxLength,
+  IsEnum,
 } from 'class-validator';
 import { Type } from 'class-transformer';
+import { Gender } from '../../generated/prisma/enums.js';
 
 export class UpdateStudentDto {
   @IsOptional()
@@ -23,10 +25,10 @@ export class UpdateStudentDto {
   name?: string;
 
   @IsOptional()
-  @IsString()
+  @IsEnum(Gender, { message: 'gender harus berupa L atau P' })
   @IsNotEmpty()
   @MaxLength(20)
-  gender?: string;
+  gender?: Gender;
 
   @IsOptional()
   @IsDateString()
