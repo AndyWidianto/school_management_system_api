@@ -1,10 +1,17 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import { ExpressAdapter } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import express, { type Request, type Response } from 'express';
 import { AppModule } from './app.module.js';
 
-async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+const server = express();
+let isInitialized = false;
+
+async function createApp() {
+  if (isInitialized) return server;
+
+  const app = await NestFactory.create(AppModule, new ExpressAdapter(server));
 
   app.setGlobalPrefix('api/v1');
 
@@ -36,6 +43,24 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api/docs', app, document);
 
-  await app.listen(process.env.PORT ?? 3000);
+  
+  await app.init();
+  isInitialized = true;
+  return server;
 }
-await bootstrap();
+
+
+export default async function handler(req: Request, res: Response) {
+  const expressApp = await createApp();
+  return expressApp(req, res);
+}
+
+// Untuk lokal / dev (tidak dieksekusi saat di Vercel)
+if (process.env.VERCEL === "true") {
+  const port = process.env.PORT ?? 3000;
+  createApp().then(() => {
+    server.listen(port, () => {
+      console.log(`Server running on http://localhost:${port}`);
+    });
+  });
+}
