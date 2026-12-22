@@ -29,7 +29,8 @@ export class AuthController {
     const tokens = await this.authService.login(loginDto);
     res.cookie(REFRESH_TOKEN_COOKIE, tokens.refreshToken, {
       httpOnly: true,
-      sameSite: 'lax',
+      secure: process.env.IS_PRODUCTION === "true",
+      sameSite: 'none',
       path: '/',
     });
     return tokens;
